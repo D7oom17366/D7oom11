@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>D7oom | إدارة العملاء</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+
+        <div class="brand">
+            <div class="logo">D7</div>
+
+            <div>
+                <h1>D7oom</h1>
+                <span>نظام إدارة العملاء والمديونيات</span>
+            </div>
+        </div>
+
+        <button class="refresh-btn" onclick="displayCustomers()">
+            ↻
+            <span>تحديث</span>
+        </button>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Dashboard -->
+
+        <section class="dashboard">
+
+            <div class="stat-card">
+                <span class="stat-icon">👥</span>
+                <div>
+                    <p>كل العملاء</p>
+                    <strong id="allCustomersTotal">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card red">
+                <span class="stat-icon">⏳</span>
+                <div>
+                    <p>لم يدفعوا</p>
+                    <strong id="unpaidCustomersTotal">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card yellow">
+                <span class="stat-icon">◐</span>
+                <div>
+                    <p>دفعوا جزء</p>
+                    <strong id="partialCustomersTotal">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card green">
+                <span class="stat-icon">✓</span>
+                <div>
+                    <p>دفعوا كامل</p>
+                    <strong id="paidCustomersTotal">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Add Customer -->
+
+        <section class="add-box">
+
+            <div class="section-title">
+
+                <div>
+                    <span class="mini-icon">＋</span>
+
+                    <div>
+                        <h2>إضافة عميل جديد</h2>
+                        <p>أدخل بيانات العميل والمبلغ المطلوب</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="form">
+
+                <div class="input-group">
+                    <label>اسم العميل</label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="مثال: أحمد محمد"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>المبلغ</label>
+
+                    <input
+                        type="number"
+                        id="customerAmount"
+                        placeholder="مثال: 500"
+                    >
+                </div>
+
+
+                <button id="addCustomer" class="main-btn">
+                    <span>＋</span>
+                    إضافة العميل
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- All Customers -->
+
+        <section class="section-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>👥 جميع العملاء</h2>
+                    <p>حالة جميع العملاء في مكان واحد</p>
+                </div>
+
+                <button
+                    class="small-refresh"
+                    onclick="displayCustomers()"
+                >
+                    ↻ تحديث
+                </button>
+
+            </div>
+
+
+            <div id="allCustomersList" class="customers-list"></div>
+
+        </section>
+
+
+        <!-- Unpaid -->
+
+        <section class="section-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>🔴 لم يدفعوا</h2>
+                    <p>العملاء الذين لم يدفعوا أي مبلغ</p>
+                </div>
+
+                <div class="section-total">
+                    <span>المجموع</span>
+                    <strong id="unpaidTotal">0 ريال</strong>
+                </div>
+
+            </div>
+
+
+            <div id="unpaidList" class="customers-list"></div>
+
+        </section>
+
+
+        <!-- Partial -->
+
+        <section class="section-card partial-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>🟡 دفعوا جزء</h2>
+                    <p>العملاء الذين دفعوا جزءًا من المبلغ</p>
+                </div>
+
+                <div class="section-total">
+                    <span>المتبقي</span>
+                    <strong id="partialTotal">0 ريال</strong>
+                </div>
+
+            </div>
+
+
+            <div id="partialList" class="customers-list"></div>
+
+        </section>
+
+
+        <!-- Paid -->
+
+        <section class="section-card paid-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>🟢 دفعوا كامل</h2>
+                    <p>العملاء الذين سددوا كامل المبلغ</p>
+                </div>
+
+                <div class="section-total">
+                    <span>المجموع</span>
+                    <strong id="paidTotal">0 ريال</strong>
+                </div>
+
+            </div>
+
+
+            <div id="paidList" class="customers-list"></div>
+
+        </section>
+
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 D7oom</p>
+        <span>إدارة أسهل • تنظيم أفضل • متابعة أسرع</span>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
